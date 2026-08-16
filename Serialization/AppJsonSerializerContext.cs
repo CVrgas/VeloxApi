@@ -4,7 +4,7 @@ using Velox.Api.Models.Requests;
 
 namespace Velox.Api.Serialization;
 
-[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, PropertyNameCaseInsensitive =  true)]
 [JsonSerializable(typeof(Item))]
 [JsonSerializable(typeof(List<Item>))]
 [JsonSerializable(typeof(IReadOnlyList<Item>))]
