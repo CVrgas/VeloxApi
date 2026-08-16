@@ -1,0 +1,6 @@
+@Velox_Api_HostAddress = http://localhost:5034
+
+GET {{Velox_Api_HostAddress}}/items/
+Accept: application/json
+
+###

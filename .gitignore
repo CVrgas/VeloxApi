@@ -1,0 +1,20 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# JetBrains / Rider
+.idea/
+*.DotSettings.user
+*.user
+*.suo
+*.sln.docstates
+
+# Obsidian
+ObsidianVault/
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache/
+workspace.json
+workspace-mobile.json

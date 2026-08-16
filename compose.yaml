@@ -1,0 +1,29 @@
+services:
+  velox-api:
+    image: velox-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./Data:/app/Data
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db,1433;Database=HighLoadDb;User Id=sa;Password=HighLoad.12345;TrustServerCertificate=True;
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      
+  db: 
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: HighLoadDb
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=HighLoad.12345
+    ports:
+      - "1434:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    
+volumes:
+  sql_data:
