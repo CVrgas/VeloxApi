@@ -39,7 +39,7 @@ const TARGET_HANDLERS = {
 };
 
 export default function () {
-    const baseUrl = __ENV.API_URL || 'http://localhost:5034';
+    const baseUrl = __ENV.API_URL || 'http://localhost:8080';
     const targetKey = __ENV.TARGET || 'memory';
     const handler = TARGET_HANDLERS[targetKey];
 
