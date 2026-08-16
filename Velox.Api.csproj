@@ -7,6 +7,7 @@
         <RootNamespace>Velox.Api</RootNamespace>
         <AssemblyName>Velox.Api</AssemblyName>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <UserSecretsId>4f003924-cad7-4c85-aa3a-40d6364de8b6</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>

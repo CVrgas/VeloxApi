@@ -6,8 +6,8 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ./Data:/app/Data
-    environment:
-      - ConnectionStrings__DefaultConnection=Server=db,1433;Database=HighLoadDb;User Id=sa;Password=HighLoad.12345;TrustServerCertificate=True;
+    env_file:
+      - .env
     depends_on:
       - db
     ports:
