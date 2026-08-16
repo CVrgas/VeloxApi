@@ -13,9 +13,14 @@ public class MemoryService : IMemoryService
         
         var jsonItems = JsonSerializer.Deserialize<JsonItems>(json);
         Items = jsonItems?.Items ?? throw new InvalidOperationException("Failed to deserialize items from json payload.");
+        
+        RawBytes = JsonSerializer.SerializeToUtf8Bytes(Items);
     }
     
     private IReadOnlyList<Item> Items { get; }
+    private byte[] RawBytes { get; }
 
     public IReadOnlyList<Item> Get() => Items;
+    
+    public byte[] GetRaw() => RawBytes;
 }

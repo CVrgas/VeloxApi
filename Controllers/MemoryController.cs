@@ -14,4 +14,11 @@ public class MemoryController(IMemoryService service) : ControllerBase
         var items = service.Get();
         return Ok(items);
     }
+
+    [HttpGet("raw")]
+    public IActionResult GetRaw()
+    {
+        var bytes = service.GetRaw();
+        return File(bytes, "application/json");
+    }
 }

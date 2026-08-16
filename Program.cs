@@ -1,4 +1,5 @@
 using Velox.Api.Context;
+using Velox.Api.Endpoints;
 using Velox.Api.Services.Database;
 using Velox.Api.Services.InMemory;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,8 @@ using (var scope = app.Services.CreateScope())
     var dbContext = scope.ServiceProvider.GetRequiredService<MyAppContext>();
     dbContext.Database.EnsureCreated();
 }
+
+app.AddInMemoryEndpoint();
 
 if (app.Environment.IsDevelopment())
 {
