@@ -15,6 +15,15 @@ builder.Services.AddScoped<IDatabaseService, DatabaseService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddOutputCache(opts =>
+{
+    opts.AddPolicy("default", policy =>
+    {
+        policy.Tag("default");
+        policy.SetLocking(true); 
+        policy.Expire(TimeSpan.FromHours(1));
+    });
+});
 
 builder.Services.Configure<RouteOptions>(options => options.LowercaseUrls = true);
     
@@ -32,6 +41,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseOutputCache();
 app.UseAuthorization();
 
 app.MapControllers();
