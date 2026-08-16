@@ -1,5 +1,6 @@
 using Velox.Api.Context;
 using Velox.Api.Endpoints;
+using Velox.Api.Serialization;
 using Velox.Api.Services.Database;
 using Velox.Api.Services.InMemory;
 using Microsoft.EntityFrameworkCore;
@@ -11,10 +12,22 @@ builder.Services.AddDbContext<MyAppContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection"), 
         sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
+// Add services to the container.
 builder.Services.AddSingleton<IMemoryService, MemoryService>();
 builder.Services.AddScoped<IDatabaseService, DatabaseService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
+    });
+
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
+});
+
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddOutputCache(opts =>
 {
@@ -38,13 +51,16 @@ using (var scope = app.Services.CreateScope())
 
 app.AddInMemoryEndpoint();
 
+// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
+
 app.UseOutputCache();
+
 app.UseAuthorization();
 
 app.MapControllers();
