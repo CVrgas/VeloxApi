@@ -7,9 +7,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if(string.IsNullOrEmpty(connectionString)) throw  new InvalidOperationException("CRITICAL: Connection string 'DefaultConnection' was not found or is empty.");
 builder.Services.AddDbContext<MyAppContext>(options => 
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"), 
+        connectionString, 
         sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
 // Add services to the container.
